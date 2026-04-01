@@ -1,0 +1,221 @@
+```html id="d46j8h"
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Website Pribadi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background: 
+linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url('images/frozen.jpg');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:#e6f7ff;
+text-align:center;
+}
+
+/* PAGE */
+.page{
+display:none;
+padding-top:100px;
+animation:fade 0.5s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+h1{
+font-family:'Playfair Display', serif;
+font-size:42px;
+color:#b3ecff;
+text-shadow:0 0 10px #7ddfff;
+}
+
+h2{
+color:#ccefff;
+}
+
+h3{
+color:#99ddff;
+}
+
+/* BUTTON */
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+background:linear-gradient(135deg,#5dade2,#85c1e9);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #7ddfff;
+}
+
+/* BOX */
+.box{
+background:rgba(255,255,255,0.05);
+width:320px;
+margin:auto;
+padding:25px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(125,223,255,0.3);
+}
+
+/* INPUT */
+input,textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+background:#163a4d;
+color:white;
+}
+
+/* HASIL */
+.hasil{
+margin-top:20px;
+padding:15px;
+background:#163a4d;
+border-radius:10px;
+box-shadow:0 0 10px rgba(125,223,255,0.3);
+}
+
+/* IMAGE */
+img{
+width:280px;
+margin:10px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(125,223,255,0.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<h1>❄️ PTS WEB ❄️</h1>
+<h2>Nama Kamu</h2>
+<h3>XI TKJ</h3>
+
+<button onclick="showPage('form')">Isi Biodata</button><br>
+<button onclick="showPage('tugas')">Lihat Tugas</button>
+
+</div>
+
+<!-- FORM -->
+<div id="form" class="page">
+
+<div class="box">
+
+<h2>Form Biodata</h2>
+
+<input type="text" id="nama" placeholder="Nama Lengkap">
+<input type="text" id="kelas" placeholder="Kelas">
+<input type="text" id="nis" placeholder="NIS">
+<textarea id="alamat" placeholder="Alamat"></textarea>
+<input type="date" id="lahir">
+
+<button onclick="tampil()">Simpan</button>
+
+<div id="hasil"></div>
+
+<br>
+<button onclick="showPage('home')">Kembali</button>
+
+</div>
+
+</div>
+
+<!-- TUGAS -->
+<div id="tugas" class="page">
+
+<h2>Menu Tugas</h2>
+
+<button onclick="showPage('xampp')">Tugas XAMPP</button>
+<button>Tugas Laragon</button>
+
+<br><br>
+<button onclick="showPage('home')">Kembali</button>
+
+</div>
+
+<!-- XAMPP -->
+<div id="xampp" class="page">
+
+<h2>Tugas XAMPP</h2>
+
+<img src="images/foto1.png">
+<img src="images/foto2.png">
+<img src="images/foto3.png">
+<img src="images/foto4.png">
+<img src="images/foto5.png">
+<img src="images/foto6.png">
+<img src="images/foto7.png">
+
+
+<br>
+<button onclick="showPage('tugas')">Kembali</button>
+
+</div>
+
+<script>
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active")
+})
+document.getElementById(page).classList.add("active")
+}
+
+function tampil(){
+
+let nama = document.getElementById("nama").value
+let kelas = document.getElementById("kelas").value
+let nis = document.getElementById("nis").value
+let alamat = document.getElementById("alamat").value
+let lahir = document.getElementById("lahir").value
+
+let umur = new Date().getFullYear() - new Date(lahir).getFullYear()
+
+document.getElementById("hasil").innerHTML = `
+<div class="hasil">
+<p>👤 Nama: ${nama}</p>
+<p>🏫 Kelas: ${kelas}</p>
+<p>🆔 NIS: ${nis}</p>
+<p>📍 Alamat: ${alamat}</p>
+<p>🎂 Umur: ${umur} tahun</p>
+</div>
+`
+
+}
+
+</script>
+
+</body>
+</html>
+```
